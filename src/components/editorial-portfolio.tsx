@@ -48,7 +48,9 @@ import {
   SiteFooter,
   StatusBadge,
 } from "@/components/icons";
+import { CommandMenuTrigger } from "@/components/command-menu";
 import { CopyButton } from "@/components/copy-button";
+import { LiveClock } from "@/components/live-clock";
 import { WafJournal } from "@/components/waf-journal";
 import { WafSimulator } from "@/components/waf-simulator";
 
@@ -220,6 +222,7 @@ export function EditorialPortfolio() {
                 { label: "About", href: "#about" },
                 { label: "Experience", href: "#experience" },
                 { label: "WAF Lab", href: "#waf-lab" },
+                { label: "CV", href: "/resume" },
               ].map((item) => (
                 <a
                   key={item.label}
@@ -229,6 +232,7 @@ export function EditorialPortfolio() {
                   {item.label}
                 </a>
               ))}
+              <CommandMenuTrigger />
             </nav>
 
             <a
@@ -321,6 +325,13 @@ export function EditorialPortfolio() {
                         <Download className="h-4 w-4" aria-hidden="true" />
                         <span>Download CV</span>
                       </a>
+                      <Link
+                        href="/resume"
+                        className="inline-flex items-center justify-center gap-2 border border-line bg-bg px-5 py-3 text-sm font-semibold tracking-[0.12em] text-fg-muted uppercase transition-colors hover:border-brand-text hover:text-fg"
+                      >
+                        <span>View CV</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
                     </motion.div>
                   </div>
 
@@ -904,10 +915,11 @@ export function EditorialPortfolio() {
                   },
                   {
                     label: "Location",
-                    value: `${PROFILE.location} · ${PROFILE.timezoneLabel}`,
+                    value: PROFILE.location,
                     href: undefined,
                     Icon: MapPin,
                     external: false,
+                    showClock: true,
                   },
                 ].map((item) => {
                   const Icon = item.Icon;
@@ -916,8 +928,11 @@ export function EditorialPortfolio() {
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-panel text-brand-text transition-colors group-hover:border-brand">
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
-                      <span className="min-w-0 truncate text-base text-fg transition-colors group-hover:text-brand-text">
-                        {item.value}
+                      <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 text-base text-fg transition-colors group-hover:text-brand-text">
+                        <span className="truncate">{item.value}</span>
+                        {"showClock" in item && item.showClock ? (
+                          <LiveClock />
+                        ) : null}
                       </span>
                     </span>
                   );

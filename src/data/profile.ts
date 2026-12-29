@@ -137,6 +137,7 @@ export const PROFILE = {
   location: "Mekelle, Ethiopia",
   timezone: "Africa/Addis_Ababa",
   timezoneLabel: "EAT (UTC+3)",
+  languages: "English · Amharic",
   resumePath: "/resume.pdf",
   portraitSrc: "/portrait.webp",
   allProjectsUrl: "https://github.com/jerubal?tab=repositories",
@@ -199,6 +200,7 @@ export const ABOUT_CONTENT = {
   quickFacts: [
     { label: "Location", value: "Mekelle, Ethiopia" },
     { label: "Timezone", value: "EAT (UTC+3)" },
+    { label: "Languages", value: "English · Amharic" },
     { label: "Focus", value: "Full-Stack · Mobile · AppSec" },
     { label: "Community", value: "Creator @hacknow11" },
   ],

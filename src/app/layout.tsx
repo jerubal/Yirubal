@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Allura, Anton, Inter } from "next/font/google";
+import { CommandMenuProvider } from "@/components/command-menu";
 import { PROFILE } from "@/data/profile";
 import "./globals.css";
 
@@ -43,7 +44,9 @@ export default function RootLayout({
       lang="en"
       className={`${anton.variable} ${inter.variable} ${allura.variable}`}
     >
-      <body className="min-h-screen bg-bg text-fg antialiased">{children}</body>
+      <body className="min-h-screen bg-bg text-fg antialiased">
+        <CommandMenuProvider>{children}</CommandMenuProvider>
+      </body>
     </html>
   );
 }

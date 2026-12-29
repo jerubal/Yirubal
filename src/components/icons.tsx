@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { CheckCircle2, Clock, Lock } from "lucide-react";
 import { PROFILE, type ProjectStatus } from "@/data/profile";
+import { LiveClock } from "@/components/live-clock";
 
 export function GitHubIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -78,14 +80,18 @@ export function StatusBadge({
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-panel/60">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-5 py-4 text-xs tracking-[0.14em] text-fg-muted uppercase sm:px-6 lg:px-8">
+    <footer className="border-t border-line bg-panel/60 print:hidden">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs tracking-[0.14em] text-fg-muted uppercase sm:px-6 lg:px-8">
         <span>
           &copy; {PROFILE.copyrightYear} {PROFILE.displayName} ({PROFILE.alias})
         </span>
-        <span>
-          {PROFILE.location} · {PROFILE.timezoneLabel}
-        </span>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link href="/resume" className="transition-colors hover:text-fg">
+            CV / Resume
+          </Link>
+          <span>{PROFILE.location}</span>
+          <LiveClock />
+        </div>
       </div>
     </footer>
   );
