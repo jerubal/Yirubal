@@ -8,6 +8,16 @@
   --red-text: #FF5A5F;
   --fg: #F5F1EC;
   --fg-muted: #B9B0AA;
+
+  /* Harmonized high-contrast semantic tones for status badges & WAF sim */
+  --ok: #7FD19C;
+  --ok-bg: #101C15;
+  --ok-line: #28523A;
+  --warn: #FBBF6A;
+  --warn-bg: #1E160D;
+  --warn-line: #5E431E;
+  --block-bg: #230F10;
+  --block-line: #7A2327;
 }
 
 @theme inline {
@@ -18,6 +28,14 @@
   --color-brand-text: var(--red-text);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-ok-line: var(--ok-line);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-warn-line: var(--warn-line);
+  --color-block-bg: var(--block-bg);
+  --color-block-line: var(--block-line);
 
   --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -81,6 +99,17 @@
   transform-origin: center center;
 }
 
+@keyframes archDash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.arch-flow-edge {
+  stroke-dasharray: 4 5;
+  animation: archDash 1.4s linear infinite;
+}
+
 @media (max-width: 1023px) {
   .laptop-frame {
     transform: none;
@@ -90,5 +119,9 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .arch-flow-edge {
+    animation: none;
   }
 }

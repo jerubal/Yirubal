@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Allura, Anton, Inter } from "next/font/google";
+import { PROFILE } from "@/data/profile";
 import "./globals.css";
 
 const anton = Anton({
@@ -23,9 +24,13 @@ const allura = Allura({
 });
 
 export const metadata: Metadata = {
-  title: "Gedion Aschalew (Yirubal) — Full-Stack Developer & Security Builder",
+  metadataBase: new URL(PROFILE.siteUrl),
+  title: {
+    default: `${PROFILE.displayName} (${PROFILE.alias}) — Full-Stack Developer & Security Builder`,
+    template: `%s | ${PROFILE.displayName} (${PROFILE.alias})`,
+  },
   description:
-    "Editorial portfolio of Gedion Aschalew (Yirubal): full-stack web & mobile developer and cybersecurity builder based in Mekelle, Ethiopia.",
+    "Editorial portfolio of Gedion Aschalew (Yirubal): full-stack web & mobile engineer and cybersecurity builder based in Mekelle, Ethiopia. Layer 7 WAF, NetStitch v0.3.0, PKI Issuing CA, SootUp platform, Flutter, Next.js, Go, and Spring Boot.",
 };
 
 export default function RootLayout({
