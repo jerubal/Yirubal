@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0D0B0B;
+  --panel: #151212;
+  --line: #3A2224;
+  --red: #C8161D;
+  --red-text: #FF5A5F;
+  --fg: #F5F1EC;
+  --fg-muted: #B9B0AA;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-brand: var(--red);
+  --color-brand-text: var(--red-text);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-allura), Georgia, cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #C8161D;
+    color: #F5F1EC;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FF5A5F;
+    outline-offset: 2px;
+  }
+}
+
+.portfolio-wordmark {
+  background: linear-gradient(
+    to bottom,
+    #C8161D 0%,
+    #A91218 46%,
+    #3D090C 84%,
+    #0D0B0B 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.quote-panel {
+  background: linear-gradient(
+    158deg,
+    #C8161D 0%,
+    #8E1116 42%,
+    #380A0D 84%,
+    #1B090A 100%
+  );
+}
+
+.laptop-frame {
+  transform: perspective(1100px) rotateY(-12deg) rotateX(4deg);
+  transform-origin: center center;
+}
+
+@media (max-width: 1023px) {
+  .laptop-frame {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
